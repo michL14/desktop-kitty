@@ -20,6 +20,19 @@ make run
 
 Le projet construit `build/Petit Chat.app` et l'ouvre. Au premier lancement, autorise l'accès à **Accessibilité** pour que le chat puisse repérer le Dock, puis l'accès à **Calendriers** si tu souhaites utiliser les rappels. Si une ancienne version tourne déjà, quitte-la avant de relancer. Pour fermer l'application, clic secondaire sur son icône dans le Dock, puis **Quitter**, ou utiliser **Petit Chat > Quitter Petit Chat** dans la barre des menus.
 
+### Si macOS refuse le lancement
+
+La construction signe localement l'application assemblée et vérifie sa signature avant de l'ouvrir. Cette signature ne constitue pas une notarisation Apple.
+
+Si une ancienne version échoue avec `Launch failed` ou `Launchd job spawn failed`, récupère la dernière version du projet, quitte toute instance ouverte, puis reconstruis :
+
+```sh
+make clean
+make run
+```
+
+Si le problème persiste, conserve le message complet et vérifie la version de macOS avec `sw_vers`. Les autorisations Accessibilité et Calendriers peuvent devoir être renouvelées après la reconstruction.
+
 ## Personnaliser les images
 
 Les images se trouvent dans [`Sources/PetitChat/Resources/`](Sources/PetitChat/Resources/). Remplace les fichiers PNG en conservant leurs noms et, de préférence, un fond transparent :

@@ -93,7 +93,17 @@ final class CatView: NSView {
     }
 
     private static func loadImage(_ name: String) -> NSImage {
-        guard let url = Bundle.module.url(forResource: name, withExtension: "png"),
+        let resources: Bundle
+        if Bundle.main.bundleURL.pathExtension == "app" {
+            guard let url = Bundle.main.url(forResource: "PetitChat_PetitChat", withExtension: "bundle"),
+                  let bundle = Bundle(url: url) else {
+                preconditionFailure("Missing cat resource bundle")
+            }
+            resources = bundle
+        } else {
+            resources = Bundle.module
+        }
+        guard let url = resources.url(forResource: name, withExtension: "png"),
               let image = NSImage(contentsOf: url) else {
             preconditionFailure("Missing cat image: \(name).png")
         }
